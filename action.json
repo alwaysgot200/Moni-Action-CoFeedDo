@@ -209,9 +209,8 @@
   "schema": "moni-action-v2",
   "type": "script",
   "ui": {
-    "click": "info",
     "group": "tools",
     "icon": "action"
   },
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
