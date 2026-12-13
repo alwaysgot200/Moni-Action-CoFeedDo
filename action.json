@@ -1,0 +1,217 @@
+{
+  "applies_to": [],
+  "compat": {
+    "arch": [
+      "any"
+    ],
+    "host": ">=1.0.132 <2.0.0",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ]
+  },
+  "display": {
+    "key": "action.name"
+  },
+  "engine": {
+    "name": "lua",
+    "version": "5.4"
+  },
+  "entry": "main.lua",
+  "exports": {
+    "judge": "judge"
+  },
+  "id": "c0feed0a1b2c3d4e5f60718293a4b5c6",
+  "net": {
+    "allow": [],
+    "allow_http": true,
+    "allow_option": "solver_endpoints"
+  },
+  "options": {
+    "api_key": {
+      "help_key": "opt.api_key.help",
+      "label_key": "opt.api_key",
+      "type": "secret"
+    },
+    "auto_activate": {
+      "default": true,
+      "help_key": "opt.auto_activate.help",
+      "label_key": "opt.auto_activate",
+      "type": "boolean"
+    },
+    "http_timeout_ms": {
+      "default": 5000,
+      "help_key": "opt.http_timeout_ms.help",
+      "label_key": "opt.http_timeout_ms",
+      "max": 15000,
+      "min": 1000,
+      "type": "integer"
+    },
+    "humanize": {
+      "default": "normal",
+      "help_key": "opt.humanize.help",
+      "label_key": "opt.humanize",
+      "type": "enum",
+      "values": [
+        "off",
+        "low",
+        "normal",
+        "high"
+      ]
+    },
+    "marker_color": {
+      "default": "#FF00FF",
+      "help_key": "opt.marker_color.help",
+      "label_key": "opt.marker_color",
+      "type": "color"
+    },
+    "marker_inset": {
+      "default": 1,
+      "help_key": "opt.marker_inset.help",
+      "label_key": "opt.marker_inset",
+      "max": 4,
+      "min": 0,
+      "type": "integer"
+    },
+    "marker_tolerance": {
+      "default": 40,
+      "help_key": "opt.marker_tolerance.help",
+      "label_key": "opt.marker_tolerance",
+      "max": 255,
+      "min": 0,
+      "type": "integer"
+    },
+    "max_steps": {
+      "default": 40,
+      "help_key": "opt.max_steps.help",
+      "label_key": "opt.max_steps",
+      "max": 400,
+      "min": 1,
+      "type": "integer"
+    },
+    "max_total_px": {
+      "default": 400,
+      "help_key": "opt.max_total_px.help",
+      "label_key": "opt.max_total_px",
+      "max": 4000,
+      "min": 1,
+      "type": "integer"
+    },
+    "min_score": {
+      "default": 0.6,
+      "help_key": "opt.min_score.help",
+      "label_key": "opt.min_score",
+      "max": 1.0,
+      "min": 0.0,
+      "type": "number"
+    },
+    "mode": {
+      "default": "solver",
+      "help_key": "opt.mode.help",
+      "label_key": "opt.mode",
+      "type": "enum",
+      "values": [
+        "solver",
+        "mock"
+      ]
+    },
+    "probe_path": {
+      "default": "/captcha/probe",
+      "help_key": "opt.probe_path.help",
+      "label_key": "opt.probe_path",
+      "type": "string"
+    },
+    "recheck_every": {
+      "default": 5,
+      "help_key": "opt.recheck_every.help",
+      "label_key": "opt.recheck_every",
+      "max": 50,
+      "min": 1,
+      "type": "integer"
+    },
+    "return_to_start": {
+      "default": false,
+      "help_key": "opt.return_to_start.help",
+      "label_key": "opt.return_to_start",
+      "type": "boolean"
+    },
+    "settle_ms": {
+      "default": 60,
+      "help_key": "opt.settle_ms.help",
+      "label_key": "opt.settle_ms",
+      "max": 2000,
+      "min": 0,
+      "type": "integer"
+    },
+    "solver_base": {
+      "default": "",
+      "help_key": "opt.solver_base.help",
+      "label_key": "opt.solver_base",
+      "type": "string"
+    },
+    "solver_endpoints": {
+      "default": [],
+      "fields": {
+        "enabled": {
+          "default": true,
+          "type": "boolean"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "help_key": "opt.solver_endpoints.help",
+      "label_key": "opt.solver_endpoints",
+      "max": 8,
+      "type": "records"
+    },
+    "step_px": {
+      "default": 6,
+      "help_key": "opt.step_px.help",
+      "label_key": "opt.step_px",
+      "max": 200,
+      "min": 1,
+      "type": "integer"
+    },
+    "stop_on_user_input": {
+      "default": true,
+      "help_key": "opt.stop_on_user_input.help",
+      "label_key": "opt.stop_on_user_input",
+      "type": "boolean"
+    },
+    "use_caller_asset": {
+      "default": true,
+      "help_key": "opt.use_caller_asset.help",
+      "label_key": "opt.use_caller_asset",
+      "type": "boolean"
+    },
+    "window_process": {
+      "default": "",
+      "help_key": "opt.window_process.help",
+      "label_key": "opt.window_process",
+      "type": "string"
+    },
+    "window_title": {
+      "default": "",
+      "help_key": "opt.window_title.help",
+      "label_key": "opt.window_title",
+      "type": "string"
+    }
+  },
+  "permissions": [
+    "screen.capture",
+    "input.inject",
+    "window.read",
+    "net.fetch",
+    "asset"
+  ],
+  "schema": "moni-action-v2",
+  "type": "script",
+  "ui": {
+    "click": "info",
+    "group": "tools",
+    "icon": "action"
+  },
+  "version": "1.0.0"
+}
