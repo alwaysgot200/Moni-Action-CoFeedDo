@@ -83,7 +83,7 @@
       "type": "integer"
     },
     "max_steps": {
-      "default": 40,
+      "default": 48,
       "help_key": "opt.max_steps.help",
       "label_key": "opt.max_steps",
       "max": 400,
@@ -137,7 +137,7 @@
       "type": "boolean"
     },
     "settle_ms": {
-      "default": 60,
+      "default": 80,
       "help_key": "opt.settle_ms.help",
       "label_key": "opt.settle_ms",
       "max": 2000,
@@ -212,5 +212,5 @@
     "group": "tools",
     "icon": "action"
   },
-  "version": "1.0.1"
+  "version": "1.0.2"
 }

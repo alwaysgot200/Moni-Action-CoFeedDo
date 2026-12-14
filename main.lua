@@ -14,7 +14,7 @@
 -- `input.up`，不留按下态（宿主守卫再兜底一次）。
 --
 -- 长时运行：宿主 manifest 已支持 `runtime.max_wall_ms`，但本包不声明（缺省 300s 足够）——
--- 40 轮 × 默认 5s HTTP ≈ 202s；若把「HTTP 超时」调到 15s，最坏会撞 300s 墙钟并回 A434。
+-- 48 轮 × 默认 5s HTTP ≈ 240s；若把「HTTP 超时」调到 15s，最坏会撞 300s 墙钟并回 A434。
 -- 脚本预算（20s）不受影响：sleep / rpa.act / capture / http 等宿主调用都经 `__moni_wrap`
 -- 把耗时补回预算（moni-actions/src/lua/host.rs 的 PRELUDE + sandbox.rs 的 Deadline::extend）。
 --
@@ -33,10 +33,10 @@ local NETWORK_BUSINESS_CODES = { [401] = true, [403] = true, [429] = true }
 
 local DEFAULTS = {
   -- 操作者（原 ContinueDo）
-  max_steps = 40,
+  max_steps = 48,
   max_total_px = 400,
   step_px = 6,
-  settle_ms = 60,
+  settle_ms = 80,
   return_to_start = false,
   -- 感知者（原 FeedCap）
   mode = "solver",
@@ -780,7 +780,7 @@ local function drive(ctx, cfg, state, rect, win, sid)
   local round = 0
   local delta = signed_delta(verdict)
 
-  -- 4) 循环：移动 → 判断 → 更新边界 → 下一轮方向 → 等画面稳定
+  -- 4) 循环：移动 → 等画面稳定 → 判断 → 更新边界 → 下一轮方向
   while not verdict.done do
     if verdict.reason == "slider_missing" then
       abort("A446_CAPTCHA_ANCHOR_FAILED", ctx.t("error.slider_missing"))
@@ -805,6 +805,9 @@ local function drive(ctx, cfg, state, rect, win, sid)
       state.cx = nx
       total_px = total_px + math.abs(delta)
     end
+    -- 注入位移后**先等画面刷新再截图**：立即截图拿到的是位移之前的画面（1.100 实测
+    -- 拼块描边还停在上一轮位置），求解器会把拼块判在旧位置、继续往同方向推 → 冲过头。
+    ctx.sleep(cfg.settle_ms)
     steps = steps + 1
     round = round + 1
 
@@ -828,7 +831,6 @@ local function drive(ctx, cfg, state, rect, win, sid)
       break
     end
     delta = signed_delta(verdict)
-    ctx.sleep(cfg.settle_ms)
   end
 
   return {
